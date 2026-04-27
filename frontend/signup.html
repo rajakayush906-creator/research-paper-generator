@@ -1,0 +1,20 @@
+<h2>Signup</h2>
+
+<input id="username" placeholder="Username"><br><br>
+<input id="password" placeholder="Password" type="password"><br><br>
+
+<button onclick="signup()">Signup</button>
+
+<script>
+function signup(){
+fetch("http://127.0.0.1:5000/signup",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+username:document.getElementById("username").value,
+password:document.getElementById("password").value
+})
+})
+.then(()=>alert("Signup successful"))
+}
+</script>

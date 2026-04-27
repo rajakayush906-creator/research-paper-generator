@@ -1,0 +1,103 @@
+<h2>Enter Topic</h2>
+
+<input id="topic" placeholder="Enter topic"><br><br>
+
+<button onclick="generate()">Generate</button>
+<button onclick="downloadPDF()">Download PDF</button>
+
+<pre id="output"></pre>
+
+<script>
+let generatedText = ""
+
+function generate(){
+fetch("http://127.0.0.1:5000/generate",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+topic:document.getElementById("topic").value,
+user_id:localStorage.getItem("user_id")
+})
+})
+.then(res=>res.json())
+.then(data=>{
+generatedText = data.paper
+document.getElementById("output").innerText = data.paper
+})
+}
+
+function downloadPDF(){
+fetch("http://127.0.0.1:5000/download",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+content:generatedText
+})
+})
+.then(()=>alert("PDF backend folder me ban gaya"))
+}
+</script>
+<script>
+function generate() {
+    fetch("http://127.0.0.1:5000/api/generate", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ text: "hello" })
+    })
+    .then(res => res.json())
+    .then(data => {
+        console.log(data);
+        alert(data.message);
+    })
+    .catch(err => console.log(err));
+}
+</script>
+<script>
+function generate() {
+    alert("Generate clicked");
+}
+
+function downloadPDF() {
+    alert("PDF clicked");
+}
+</script>
+<script>
+
+// 1. GENERATE BUTTON (backend call)
+function generate() {
+    fetch("http://127.0.0.1:5000/api/generate", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ text: "AI in Education" })
+    })
+    .then(res => res.json())
+    .then(data => {
+        console.log(data);
+
+        // save data for PDF
+        localStorage.setItem("paper", data.data || data.message);
+
+        alert("Generated successfully");
+    })
+    .catch(err => console.log(err));
+}
+
+
+// 2. PDF DOWNLOAD BUTTON
+function downloadPDF() {
+    let content = localStorage.getItem("paper") || "No content generated yet";
+
+    const blob = new Blob([content], { type: "text/plain" });
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = "research_paper.txt";
+
+    link.click();
+}
+
+</script>
